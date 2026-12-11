@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Customize site background theme colors here */
+  --bg-dark-base: #070b19;
+  --bg-dark-accent-1: rgba(99, 102, 241, 0.24);
+  --bg-dark-accent-2: rgba(6, 182, 212, 0.2);
+  --bg-dark-accent-3: rgba(168, 85, 247, 0.2);
+
+  --bg-light-1: #f8fafc;
+  --bg-light-2: #eef2ff;
+  --bg-light-3: #ecfeff;
+  --bg-light-4: #f5f3ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes bg-aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes orb-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(40px, -30px, 0) scale(1.1);
+  }
+  66% {
+    transform: translate3d(-25px, 25px, 0) scale(0.94);
+  }
+}
+
+@keyframes orb-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-45px, 35px, 0) scale(1.12);
+  }
+}
+
+@layer utilities {
+  .bg-aurora-dark {
+    background-color: var(--bg-dark-base);
+    background-image:
+      radial-gradient(circle at 15% 20%, var(--bg-dark-accent-1) 0%, transparent 45%),
+      radial-gradient(circle at 85% 30%, var(--bg-dark-accent-2) 0%, transparent 45%),
+      radial-gradient(circle at 50% 85%, var(--bg-dark-accent-3) 0%, transparent 50%),
+      linear-gradient(125deg, #070b19 0%, #0f172a 48%, #13112c 100%);
+    background-size: 180% 180%;
+    animation: bg-aurora-shift 16s ease infinite;
+  }
+
+  .bg-aurora-light {
+    background-color: var(--bg-light-1);
+    background-image:
+      linear-gradient(
+        120deg,
+        var(--bg-light-1) 0%,
+        var(--bg-light-2) 32%,
+        var(--bg-light-3) 68%,
+        var(--bg-light-4) 100%
+      );
+    background-size: 220% 220%;
+    animation: bg-aurora-shift 14s ease infinite;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .animate-orb-a {
+    animation: orb-float-a 14s ease-in-out infinite;
+  }
+
+  .animate-orb-b {
+    animation: orb-float-b 18s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .btn-press {
+    @apply transition-all duration-200 active:scale-[0.97];
+  }
+
+  .animate-delay-75 {
+    animation-delay: 75ms;
+  }
+  .animate-delay-150 {
+    animation-delay: 150ms;
+  }
+  .animate-delay-225 {
+    animation-delay: 225ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+}
